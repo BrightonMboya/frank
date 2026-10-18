@@ -1,0 +1,587 @@
+---
+import Layout from "../layouts/Layout.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import PageHero from "../components/PageHero.astro";
+import ContactSection from "../components/ContactSection.astro";
+import FancyText from "../components/FancyText.astro";
+import GallerySection from "../components/GallerySection.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+
+const differentiators = [
+	{
+		title: "1. LOCAL KNOWLEDGE.",
+		text: "I live and work in Tanzania. I know these parks through every season: where the herds move, which areas the cats favour, and where the light falls best at sunrise and sunset. You get a photographer who knows the ground, not a visitor reading from a map.",
+	},
+	{
+		title: "2. BUILT FOR PHOTOGRAPHERS.",
+		text: "Most safaris are planned around ticking off animals. Mine are planned around photographs. That means small groups, room in the vehicle for every camera, and the patience to stay with a sighting long after other vehicles have driven on.",
+	},
+	{
+		title: "3. THE RIGHT PLACE AT THE RIGHT TIME.",
+		text: "Timing is everything in East Africa. I plan each trip around the season and the wildlife, and I look for quieter areas and hours so that you, and the animals, aren't surrounded by other vehicles.",
+	},
+	{
+		title: "4. ATTENTION TO DETAIL.",
+		text: "From the route to the places we stay, every part of the trip is chosen with photography and your comfort in mind. If something isn't right for the people who travel with me, it isn't on the itinerary.",
+	},
+	{
+		title: "5. YOU LEARN AS YOU SHOOT.",
+		text: "This isn't just a game drive. I'm beside you the whole way, sharing settings, composition ideas and how to read animal behaviour, and answering your questions as they come up.",
+	},
+];
+
+const upcomingJourneys = [
+	{
+		date: "January – March",
+		title: "Calving season in Ndutu & the Southern Serengeti",
+		status: "ENQUIRE",
+		text: "Hundreds of thousands of wildebeest give birth on the short-grass plains, and the predators follow. Some of the most dramatic cat photography of the year.",
+	},
+	{
+		date: "June – October",
+		title: "The Great Migration in the Northern Serengeti",
+		status: "ENQUIRE",
+		text: "Dry-season light, golden grass, and the herds massing along the Mara River for the crossings.",
+	},
+	{
+		date: "June – October",
+		title: "Tarangire: elephants and baobabs",
+		status: "ENQUIRE",
+		text: "As the land dries out, large elephant herds gather along the Tarangire River beneath ancient baobab trees.",
+	},
+	{
+		date: "All year",
+		title: "Ngorongoro Crater",
+		status: "ENQUIRE",
+		text: "One of the densest concentrations of wildlife in Africa, inside a vast volcanic caldera, worth photographing in any season.",
+	},
+];
+
+const trips = [
+	{
+		id: "tanzania",
+		nav: "Calving Season Safari",
+		title: "Calving Season Safari",
+		image: "/images/real/leon-alfa-01.png",
+		intro: [
+			"Our safari begins in the Central Serengeti and moves south to Ndutu. At this time of year, huge herds move between the Serengeti plains and the northern edge of the Ngorongoro Conservation Area in search of fresh grass, and the predators are never far behind.",
+			"It's the green season, and the occasional storm only adds drama to the sky. It's one of the best times to be here: wildlife is everywhere, newborn animals draw the big cats close, and hunts happen in front of the camera.",
+			"We finish in the Ngorongoro Crater, a UNESCO World Heritage Site and the largest intact volcanic caldera in the world.",
+			"Its walls rise around 600 metres and stretch roughly 20 kilometres across. Inside lives one of the densest populations of large mammals on Earth, so in a single day you can photograph an extraordinary range of species, predators included.",
+		],
+		year: "January – March",
+		dates: "Dates on request",
+		price: "On request. Get in touch for current rates.",
+		capacity: ["Small groups", "Limited photographers per vehicle"],
+		quote: "“A natural amphitheatre, ringed by walls 600 metres high and full of life.”",
+		includes: [
+			"Airport transfers to and from Kilimanjaro International Airport",
+			"Accommodation in safari lodges and tented camps",
+			"Full board on safari days",
+			"Private 4x4 safari vehicles set up for photography",
+			"Drinking water in the vehicle",
+			"Experienced local driver-guide",
+			"Photographic guidance from Frank John throughout the trip",
+			"National park and Ngorongoro Crater entry fees",
+		],
+		program: [
+			{ day: "Day 1 – Arrival in Tanzania", text: "Pick-up at Kilimanjaro International Airport and transfer to your hotel in Arusha. Time to rest and get ready." },
+			{ day: "Day 2 – Into the Serengeti", text: "After breakfast we head for the Serengeti. We check in to camp, have lunch, and set out on an afternoon game drive to find the herds." },
+			{ day: "Day 3 – On to Ndutu", text: "A morning drive, then south to the Ndutu area, the heart of the calving season and one of the best places for predator action." },
+			{ day: "Days 4–5 – Ndutu & Transfer to Ngorongoro", text: "Full days photographing in Ndutu and the surrounding plains. On the afternoon of Day 5 we drive to the Ngorongoro Conservation Area and stay on the crater rim." },
+			{ day: "Day 6 – The Ngorongoro Crater", text: "An early descent into the crater for a full day of photography, with a picnic lunch on the crater floor." },
+			{ day: "Day 7 – Last Light", text: "A final morning game drive, then back to Arusha to relax." },
+			{ day: "Day 8 – Departure", text: "Transfer to Kilimanjaro International Airport for your flight home." },
+		],
+		programNotes: [
+			"*The itinerary may change depending on wildlife movements, weather, and park conditions on the ground.",
+		],
+		equipment: [
+			"A camera with a telephoto lens (100–400mm or longer) and a wider lens for landscapes.",
+			"Enough batteries and memory cards for a full day away from camp.",
+			"A beanbag for steady shooting from the vehicle.",
+			"A rain jacket and a warm layer for early mornings.",
+		],
+		notIncluded: [
+			"International flights",
+			"Travel insurance",
+			"Tanzania visa",
+			"Tips",
+			"Personal expenses such as shopping, phone calls and laundry",
+		],
+	},
+	{
+		id: "private",
+		nav: "Private Photo Safari",
+		title: "Private Photo Safari",
+		subtitle: "Tailor-made, on your dates",
+		image: "/images/real/elefante.png",
+		programLabel: "How it works",
+		intro: [
+			"Prefer to travel on your own schedule? I plan private photo safaris for individuals, couples and small groups, built around the wildlife you most want to photograph and the time you have.",
+			"Whether it's big cats in the Serengeti, elephants in Tarangire, or a few focused days in the Ngorongoro Crater, we design the route together, and you get my full attention behind the lens the whole time.",
+		],
+		year: "All year",
+		dates: "You choose the dates",
+		price: "On request, depending on route, length and group size.",
+		capacity: ["From 1 photographer"],
+		quote: "“Your safari, your pace, your photographs.”",
+		includes: [
+			"A route planned around your photographic goals",
+			"Private 4x4 vehicle set up for photography",
+			"Photographic guidance from Frank John throughout",
+			"Help choosing lodges, camps and the best season",
+		],
+		program: [
+			{ day: "1. Tell me what you want to photograph", text: "Send me a message with your dates, interests and group size." },
+			{ day: "2. We shape the route together", text: "I'll suggest the parks, season and pace that give you the best chances, and adjust until it's right." },
+			{ day: "3. We head out", text: "I meet you in Tanzania and we spend every day in the field, chasing the light together." },
+		],
+		equipment: ["A camera with a telephoto lens.", "Spare batteries and memory cards."],
+		equipmentLabel: "What to bring",
+		notIncluded: ["International flights", "Travel insurance", "Visas", "Tips"],
+	},
+];
+---
+
+<Layout title="Photo Safaris in Tanzania — Frank John" description="Small-group and private wildlife photography safaris in Tanzania with Frank John: Serengeti, Ndutu, Tarangire and the Ngorongoro Crater.">
+	<SiteHeader />
+
+	<PageHero title="TRIPS" image="/images/frank/leopard.jpg" showContact />
+
+	<nav class="trip-nav">
+		{trips.map((trip) => (
+			<a href={`#${trip.id}`}>{trip.nav}</a>
+		))}
+	</nav>
+
+	<section class="trips-intro">
+		<p class="body-text">
+			A photo safari in Tanzania with someone who lives here: comfortable,
+			unhurried, and planned from start to finish around getting you the
+			photographs you came for.
+		</p>
+		<h2 class="editorial-md">What makes my safaris different?</h2>
+		<div class="differentiators">
+			{differentiators.map((d) => (
+				<div class="differentiator">
+					<h3 class="subheading">{d.title}</h3>
+					<p class="body-text">{d.text}</p>
+				</div>
+			))}
+		</div>
+		<p class="body-text closing">
+			Every trip is planned with care, by someone who calls this place home.
+			Karibu Tanzania.
+		</p>
+	</section>
+
+	<section class="journeys">
+		<h2 class="editorial-md">When to come</h2>
+		<div class="journeys-list">
+			{upcomingJourneys.map((j) => (
+				<div class="journey-row">
+					<span class="journey-date">{j.date}</span>
+					<div class="journey-info">
+						<h3 class="journey-title">{j.title}</h3>
+						<p class="body-text">{j.text}</p>
+					</div>
+					<span class={`journey-status ${j.status.includes("SOLD") ? "journey-status--sold" : "journey-status--open"}`}>
+						{j.status}
+					</span>
+				</div>
+			))}
+		</div>
+	</section>
+
+	{trips.map((trip, i) => (
+		<section class="trip" id={trip.id}>
+			<div
+				class={`trip-banner ${i % 2 === 1 ? "trip-banner--tint" : ""}`}
+				style={`background-image: linear-gradient(${i % 2 === 1 ? "rgba(225,239,242,0.55), rgba(225,239,242,0.55)" : "rgba(242,239,225,0.55), rgba(242,239,225,0.55)"}), url(${trip.image})`}
+			>
+				<h2 class="trip-title">{trip.title}</h2>
+				{trip.subtitle && <p class="trip-subtitle">{trip.subtitle}</p>}
+			</div>
+
+			<div class="trip-body">
+				<div class="trip-main">
+					{trip.intro.map((p) => <p class="body-text">{p}</p>)}
+
+					<blockquote class="trip-quote">{trip.quote}</blockquote>
+
+					<div class="package-detail">
+						<h3 class="subheading">{trip.includesLabel ?? "Includes"}</h3>
+						<ul class="bullet-list">
+							{trip.includes.map((i) => <li>{i}</li>)}
+						</ul>
+					</div>
+
+					<div class="package-detail">
+						<h3 class="subheading">{trip.programLabel ?? (trip.program.length > 1 ? "Program" : trip.program[0].day)}</h3>
+						{trip.program.length > 1 ? (
+							<div class="program-list">
+								{trip.program.map((p) => (
+									<div class="program-day">
+										<h4>{p.day}</h4>
+										<p class="body-text">{p.text}</p>
+									</div>
+								))}
+							</div>
+						) : (
+							<p class="body-text">{trip.program[0].text}</p>
+						)}
+						{trip.programNotes && (
+							<div class="program-notes">
+								{trip.programNotes.map((n) => <p class="program-note">{n}</p>)}
+							</div>
+						)}
+					</div>
+
+					{trip.video && (
+						<div class="trip-video-frame">
+							<video
+								class="trip-video"
+								autoplay
+								muted
+								loop
+								playsinline
+								poster={trip.image}
+							>
+								<source src={trip.video.mobile} media="(max-width: 720px)" />
+								<source src={trip.video.desktop} />
+							</video>
+						</div>
+					)}
+
+					<div class="package-detail-grid">
+						<div class="package-detail">
+							<h3 class="subheading">{trip.equipmentLabel ?? "Required Equipment"}</h3>
+							<ul class="bullet-list">
+								{trip.equipment.map((e) => <li>{e}</li>)}
+							</ul>
+						</div>
+						<div class="package-detail">
+							<h3 class="subheading">{trip.notIncludedLabel ?? "Not Included"}</h3>
+							<ul class="bullet-list">
+								{trip.notIncluded.map((n) => <li>{n}</li>)}
+							</ul>
+						</div>
+					</div>
+				</div>
+
+				<aside class="trip-sidebar">
+					<span class="trip-year">{trip.year}</span>
+					<span class="trip-dates">{trip.dates}</span>
+					<div class="trip-fact">
+						<span class="subheading subheading--sm">PRICE</span>
+						<p class="body-text">{trip.price}</p>
+					</div>
+					<div class="trip-fact">
+						<span class="subheading subheading--sm">{trip.capacityLabel ?? "CAPACITY"}</span>
+						{trip.capacity.map((c) => <p class="body-text">{c}</p>)}
+					</div>
+					<a class="pill-btn pill-btn--outline-black" href="#contact">RESERVE</a>
+				</aside>
+			</div>
+		</section>
+	))}
+
+	<ContactSection />
+	<FancyText />
+	<GallerySection />
+	<SiteFooter />
+</Layout>
+
+<style>
+	/* Trip nav */
+	.trip-nav {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 12px;
+		padding: 28px var(--pad-section-x);
+		border-bottom: 1px solid var(--color-line);
+	}
+	.trip-nav a {
+		font-family: var(--font-sans);
+		font-size: 14px;
+		font-weight: 500;
+		color: var(--color-ink);
+		text-decoration: none;
+		border: 1px solid var(--color-line);
+		border-radius: 50px;
+		padding: 8px 18px;
+	}
+
+	/* Intro + differentiators */
+	.trips-intro {
+		display: flex;
+		flex-direction: column;
+		gap: 28px;
+		padding: var(--pad-section-y) var(--pad-section-x);
+		max-width: 1100px;
+	}
+	.differentiators {
+		display: flex;
+		flex-direction: column;
+		gap: 24px;
+		margin-top: 8px;
+	}
+	.differentiator {
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+	}
+	.trips-intro .closing {
+		font-style: italic;
+	}
+	.subheading {
+		font-family: var(--font-sans);
+		font-size: clamp(24px, 2.2vw, 32px);
+		font-weight: 800;
+		letter-spacing: -0.2px;
+		color: var(--color-ink);
+		margin: 0;
+	}
+	.subheading--sm {
+		font-size: 14px;
+		letter-spacing: 0.06em;
+	}
+
+	/* Upcoming journeys */
+	.journeys {
+		padding: 0 var(--pad-section-x) var(--pad-section-y);
+	}
+	.journeys-list {
+		display: flex;
+		flex-direction: column;
+		margin-top: 24px;
+	}
+	.journey-row {
+		display: flex;
+		align-items: center;
+		gap: 32px;
+		padding: 24px 0;
+		border-bottom: 1px solid var(--color-line);
+		flex-wrap: wrap;
+	}
+	.journey-date {
+		flex: 0 0 200px;
+		font-family: var(--font-sans);
+		font-size: 14px;
+		font-weight: 600;
+		letter-spacing: 0.04em;
+		color: var(--color-ink-muted);
+		text-transform: uppercase;
+	}
+	.journey-info {
+		flex: 1 1 400px;
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+	}
+	.journey-title {
+		font-family: var(--font-heading);
+		font-size: 22px;
+		font-weight: 600;
+		margin: 0;
+		color: var(--color-ink);
+	}
+	.journey-status {
+		flex: 0 0 auto;
+		font-family: var(--font-sans);
+		font-size: 12px;
+		font-weight: 700;
+		letter-spacing: 0.06em;
+		padding: 6px 14px;
+		border-radius: 50px;
+		white-space: nowrap;
+	}
+	.journey-status--sold {
+		background: var(--color-line);
+		color: var(--color-ink-muted);
+	}
+	.journey-status--open {
+		background: var(--color-accent);
+		color: var(--color-white);
+	}
+
+	/* Trip sections */
+	.trip {
+		border-top: 1px solid var(--color-line);
+	}
+	.trip-banner {
+		min-height: 340px;
+		display: flex;
+		flex-direction: column;
+		justify-content: center;
+		gap: 8px;
+		padding: 6em var(--pad-section-x);
+		background-color: var(--color-bone);
+		background-size: 36% auto;
+		background-repeat: no-repeat;
+		background-position: bottom right;
+	}
+	.trip-banner--tint {
+		background-color: var(--color-secondary);
+	}
+	.trip-title {
+		font-family: var(--font-sans);
+		font-weight: 300;
+		font-size: clamp(32px, 4.5vw, 56px);
+		line-height: 1.1;
+		letter-spacing: -0.3px;
+		color: var(--color-ink);
+		max-width: 60%;
+		margin: 0;
+	}
+	.trip-subtitle {
+		font-family: var(--font-sans);
+		font-size: 18px;
+		font-weight: 400;
+		color: var(--color-ink);
+		max-width: 60%;
+		margin: 0;
+	}
+
+	.trip-body {
+		display: flex;
+		gap: 69px;
+		padding: var(--pad-section-y) var(--pad-section-x);
+		flex-wrap: wrap;
+	}
+	.trip-main {
+		flex: 2 1 500px;
+		display: flex;
+		flex-direction: column;
+		gap: 24px;
+		min-width: 0;
+	}
+	.trip-quote {
+		font-family: var(--font-editorial);
+		font-style: normal;
+		font-weight: 400;
+		font-size: clamp(32px, 5vw, 60px);
+		line-height: 1.15;
+		letter-spacing: -0.7px;
+		color: var(--color-ink);
+		margin: 8px 0;
+	}
+	.package-detail {
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+	}
+	.package-detail-grid {
+		display: flex;
+		gap: 60px;
+		flex-wrap: wrap;
+	}
+	.package-detail-grid .package-detail {
+		flex: 1 1 260px;
+	}
+	.bullet-list {
+		margin: 0;
+		padding-left: 20px;
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+	}
+	.bullet-list li {
+		font-family: var(--font-sans);
+		font-weight: 300;
+		font-size: clamp(16px, 1.8vw, 25px);
+		line-height: 1.4;
+		color: var(--color-ink);
+	}
+	.program-list {
+		display: flex;
+		flex-direction: column;
+		gap: 18px;
+	}
+	.program-day h4 {
+		font-family: var(--font-sans);
+		font-size: 17px;
+		font-weight: 700;
+		margin: 0 0 4px;
+		color: var(--color-ink);
+	}
+	.program-notes {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+		margin-top: 8px;
+	}
+	.program-note {
+		font-family: var(--font-sans);
+		font-weight: 300;
+		font-size: 13px;
+		line-height: 1.4;
+		color: var(--color-ink-muted);
+		margin: 0;
+	}
+	.trip-video-frame {
+		width: 100%;
+		border-radius: var(--radius-md);
+		overflow: hidden;
+	}
+	.trip-video {
+		display: block;
+		width: 100%;
+		height: 420px;
+		object-fit: cover;
+	}
+
+	.trip-sidebar {
+		flex: 1 1 260px;
+		display: flex;
+		flex-direction: column;
+		gap: 20px;
+		align-self: flex-start;
+		background: var(--color-cream);
+		border: 1px solid var(--color-line);
+		border-radius: var(--radius-md);
+		padding: 32px;
+		position: sticky;
+		top: 40px;
+	}
+	.trip-year {
+		font-family: var(--font-heading);
+		font-size: 15px;
+		font-weight: 700;
+		color: var(--color-ink-muted);
+	}
+	.trip-dates {
+		font-family: var(--font-heading);
+		font-size: 24px;
+		font-weight: 600;
+		color: var(--color-ink);
+		margin-top: -14px;
+	}
+	.trip-fact {
+		display: flex;
+		flex-direction: column;
+		gap: 6px;
+	}
+	.trip-fact .body-text {
+		font-size: 16px;
+	}
+
+	@media (max-width: 720px) {
+		.trip-sidebar {
+			position: static;
+		}
+		.trip-banner {
+			background-size: 60% auto;
+			background-position: top right;
+			padding-top: 220px;
+		}
+		.trip-title,
+		.trip-subtitle {
+			max-width: 100%;
+		}
+		.trip-video {
+			height: 280px;
+		}
+	}
+</style>

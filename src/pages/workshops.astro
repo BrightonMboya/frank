@@ -1,0 +1,424 @@
+---
+import Layout from "../layouts/Layout.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import PageHero from "../components/PageHero.astro";
+import ContactSection from "../components/ContactSection.astro";
+import FancyText from "../components/FancyText.astro";
+import GallerySection from "../components/GallerySection.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+
+const packages = [
+	{
+		id: "full-day",
+		kicker: "Full day",
+		name: "Individual workshop",
+		subtitle: "(game drive + editing)",
+		price: "Price on request",
+		duration: "Full day",
+		includes: "Game drive and lunch",
+		image: null,
+		quote:
+			"'A good photograph is made twice: once in the field, and once at the computer. Skip either one and the image never reaches its potential.'",
+		intro: [
+			"Wildlife photography isn't about owning the biggest lens. It's about being in the right place, reading the animal, and pressing the shutter when the light, the behaviour and the framing come together. Then comes the editing, which turns a good frame into an image that feels like you.",
+			"This workshop covers both halves. We spend the morning in the field together in Tanzania, then sit down in the afternoon and turn your best shots into finished photographs.",
+		],
+		whoFor:
+			"Photographers of every level, from beginners who want to get off auto mode to experienced shooters who want to sharpen their field craft and editing. I edit mainly in Lightroom and Camera Raw, so the techniques are easy to follow whatever your experience.",
+		howConducted: [
+			"It's a full, hands-on day. I take you through the whole process, from camera settings at sunrise to the final edit.",
+			"In the morning we head out on a game drive. I'll show you how I approach each sighting: where to position the vehicle, which settings to use, and how to anticipate behaviour before it happens.",
+			"After lunch we go through your images together, pick the strongest frames, and I walk you step by step through my editing workflow and every tool I use.",
+		],
+		why: [
+			"You see the complete process, from the field to the finished image.",
+			"You get answers to your questions on the spot.",
+			"You practise everything you learn on real wildlife, with me beside you.",
+		],
+		requirements: [
+			"A camera with a telephoto lens. Anything from 100–400mm works well, and longer is a bonus.",
+			"A laptop with Lightroom or Photoshop installed for the editing session.",
+			"Spare batteries and memory cards.",
+		],
+	},
+	{
+		id: "half-day",
+		kicker: "Half day",
+		name: "Individual workshop",
+		subtitle: "(editing)",
+		price: "Price on request",
+		duration: "5 hours",
+		includes: "Lunch",
+		image: "/images/frank/leopard.jpg",
+		quote: null,
+		intro: [
+			"Some people see editing as cheating. I don't. For me it's an essential part of photography, just like choosing the light or the angle.",
+			"Think about how many photos of lions and cheetahs are taken in Tanzania every single day. So how do you make yours stand out?",
+			"A big part of the answer is editing. It's where your personality shows in the image. My goal is that someone scrolling past a thousand safari photos stops at mine and knows straight away it's a Frank John photograph. In this workshop I'll help you find that signature for your own work.",
+		],
+		whoFor:
+			"Photographers of every level who want to edit with more confidence, from people just starting with Lightroom to experienced shooters looking to refine their post-production. Bring your own safari images, or work on some of mine.",
+		howConducted: [
+			"This private session lasts about 5 hours and has two parts. First, I take you through my editing process in detail, adapted to your level.",
+			"After lunch you put it into practice on your own images, with me alongside to help whenever you need it.",
+		],
+		why: [
+			"You see my complete editing process, step by step.",
+			"You get answers to your questions in real time.",
+			"You practise on your own photos with direct feedback.",
+		],
+		requirements: [],
+	},
+	{
+		id: "online",
+		kicker: "Online edition",
+		name: "Workshop",
+		subtitle: "Online editing session",
+		price: "Price on request",
+		duration: "4 hours",
+		includes: null,
+		image: null,
+		quote: null,
+		intro: [
+			"Not everyone can travel to Tanzania, and you shouldn't have to in order to learn. The online workshop brings my editing sessions to you, wherever you are in the world.",
+			"The content is the same as the in-person editing workshop. The only difference is that we meet on screen. You share your images, I share my workflow, and we work through them together live.",
+		],
+		whoFor:
+			"Photographers of any level, anywhere in the world. It suits you especially well if you're short on time, can't travel right now, or simply want to come home from safari and finally do justice to your photos.",
+		howConducted: [
+			"We meet live over video call, and I share my screen as I edit. You follow along on your own computer and ask questions as we go. A stable, fast internet connection keeps the session running smoothly.",
+		],
+		why: [
+			"Personal, one-to-one training without leaving home.",
+			"Open to photographers anywhere in the world.",
+			"Answers to your questions in real time.",
+		],
+		requirements: [
+			"A good, stable internet connection.",
+			"A selection of your RAW files, sent before the session.",
+			"Lightroom or Photoshop installed.",
+		],
+	},
+];
+---
+
+<Layout title="Wildlife Photography Workshops in Tanzania — Frank John" description="One-to-one wildlife photography workshops with Frank John in Tanzania: a full day in the field and editing, a half-day editing class, or an online session.">
+	<SiteHeader />
+
+	<PageHero title="WORKSHOPS" image="/images/frank/frank-cheetah-safari.jpg" focalPosition="center" fullScreen />
+
+	<nav class="pkg-nav" id="pkg-nav">
+		{packages.map((pkg) => (
+			<a class="pkg-nav-pill" href={`#${pkg.id}`} data-pkg-pill={pkg.id}>{pkg.kicker}</a>
+		))}
+	</nav>
+
+	{packages.map((pkg) => (
+		<section class="pkg" id={pkg.id} data-pkg-section={pkg.id}>
+			{pkg.image && <div class="pkg-banner" style={`background-image: url(${pkg.image});`}></div>}
+
+			<div class="pkg-header">
+				<div class="pkg-header-left">
+					<h2 class="pkg-title">
+						{!pkg.name.toLowerCase().startsWith("workshop") && <>Workshop<br /></>}
+						{pkg.name.toLowerCase()}<br />
+						<span class="pkg-title-accent">{pkg.kicker}</span>
+					</h2>
+
+					<div class="pkg-name-block">
+						<p class="pkg-name">{pkg.name}</p>
+						{pkg.subtitle && <p class="pkg-subtitle">{pkg.subtitle}</p>}
+					</div>
+
+					<p class="pkg-price">{pkg.price} <span class="pkg-duration">| {pkg.duration}</span></p>
+
+					{pkg.includes && (
+						<p class="pkg-includes">
+							Includes:<br />
+							<strong>{pkg.includes}</strong>
+						</p>
+					)}
+
+					<a class="pkg-pill-btn" href="#contact">BOOK THIS WORKSHOP</a>
+				</div>
+
+				<div class="pkg-header-right">
+					{pkg.intro.map((p) => <p class="pkg-body-text">{p}</p>)}
+				</div>
+			</div>
+
+			{pkg.quote && <p class="pkg-quote">{pkg.quote}</p>}
+
+			<div class="pkg-cream">
+				<div class="pkg-cream-col">
+					<div class="pkg-detail-block">
+						<h3 class="pkg-subheading"><span class="pkg-icon" aria-hidden="true">✛</span>WHO IS IT FOR?</h3>
+						<p class="pkg-body-text">{pkg.whoFor}</p>
+					</div>
+
+					<div class="pkg-detail-block">
+						<h3 class="pkg-subheading"><span class="pkg-icon" aria-hidden="true">✛</span>HOW IS IT CONDUCTED?</h3>
+						{pkg.howConducted.map((p) => <p class="pkg-body-text">{p}</p>)}
+					</div>
+				</div>
+
+				<div class="pkg-cream-col">
+					<div class="pkg-detail-block">
+						<h3 class="pkg-subheading"><span class="pkg-icon" aria-hidden="true">✛</span>WHY TO DO IT?</h3>
+						<ul class="pkg-bullet-list">
+							{pkg.why.map((p) => <li>{p}</li>)}
+						</ul>
+					</div>
+
+					{pkg.requirements.length > 0 && (
+						<div class="pkg-detail-block">
+							<h3 class="pkg-subheading"><span class="pkg-icon" aria-hidden="true">✛</span>WHAT ARE THE REQUIREMENTS?</h3>
+							<ul class="pkg-bullet-list">
+								{pkg.requirements.map((p) => <li>{p}</li>)}
+							</ul>
+							<a class="pkg-pill-btn" href="#contact">BOOK THIS WORKSHOP</a>
+						</div>
+					)}
+				</div>
+			</div>
+		</section>
+	))}
+
+	<script>
+		const sections = document.querySelectorAll("[data-pkg-section]");
+		const pills = document.querySelectorAll("[data-pkg-pill]");
+
+		const setActive = (id: string) => {
+			pills.forEach((pill) => pill.classList.toggle("is-active", pill.getAttribute("data-pkg-pill") === id));
+		};
+
+		const observer = new IntersectionObserver(
+			(entries) => {
+				entries.forEach((entry) => {
+					if (entry.isIntersecting) {
+						setActive((entry.target as HTMLElement).dataset.pkgSection ?? "");
+					}
+				});
+			},
+			{ rootMargin: "-45% 0px -45% 0px" }
+		);
+
+		sections.forEach((section) => observer.observe(section));
+
+		if (location.hash) {
+			setActive(location.hash.slice(1));
+		}
+		pills.forEach((pill) => {
+			pill.addEventListener("click", () => {
+				setActive(pill.getAttribute("data-pkg-pill") ?? "");
+			});
+		});
+	</script>
+
+	<ContactSection />
+	<FancyText />
+	<GallerySection />
+	<SiteFooter />
+</Layout>
+
+<style>
+	/* Reference-styled workshop package section: rounded geometric sans,
+	   tan accent, cream detail panels — a deliberate departure from the
+	   site's editorial serif system, scoped to this page. */
+	.pkg-nav {
+		position: sticky;
+		top: 0;
+		z-index: 5;
+		display: flex;
+		gap: 16px;
+		flex-wrap: wrap;
+		align-items: center;
+		padding: 22px var(--pad-section-x);
+		background: var(--color-white);
+		border-bottom: 1px solid var(--color-line);
+	}
+	.pkg-nav-pill {
+		font-family: "Plus Jakarta Sans", var(--font-sans);
+		font-size: 15px;
+		font-weight: 400;
+		color: var(--color-ink);
+		text-decoration: none;
+		border: 1px solid var(--color-ink);
+		border-radius: 999px;
+		padding: 10px 28px;
+		transition: background-color 0.2s ease;
+	}
+	.pkg-nav-pill.is-active {
+		background: #dbd4ad;
+		border-color: #dbd4ad;
+	}
+
+	.pkg {
+		width: 100%;
+	}
+	.pkg-banner {
+		width: 100%;
+		height: 460px;
+		background-size: cover;
+		background-position: center 60%;
+	}
+
+	.pkg-header {
+		display: flex;
+		gap: 60px;
+		flex-wrap: wrap;
+		padding: 72px var(--pad-section-x) 48px;
+		max-width: 1400px;
+	}
+	.pkg-header-left {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 28px;
+		flex: 1 1 380px;
+	}
+	.pkg-title {
+		font-family: "Plus Jakarta Sans", var(--font-sans);
+		font-weight: 300;
+		font-size: clamp(32px, 4vw, 48px);
+		line-height: 1.15;
+		color: var(--color-ink);
+		text-transform: capitalize;
+		margin: 0;
+	}
+	.pkg-title-accent {
+		color: #dbd4ad;
+	}
+	.pkg-name-block {
+		display: flex;
+		flex-direction: column;
+		gap: 4px;
+	}
+	.pkg-name {
+		font-family: "Plus Jakarta Sans", var(--font-sans);
+		font-weight: 700;
+		font-size: 22px;
+		color: var(--color-ink);
+		margin: 0;
+	}
+	.pkg-subtitle {
+		font-family: "Plus Jakarta Sans", var(--font-sans);
+		font-weight: 300;
+		font-size: 18px;
+		color: var(--color-ink-muted);
+		margin: 0;
+	}
+	.pkg-price {
+		font-family: "Plus Jakarta Sans", var(--font-sans);
+		font-weight: 700;
+		font-size: 24px;
+		color: var(--color-ink);
+		margin: 0;
+	}
+	.pkg-duration {
+		font-weight: 400;
+	}
+	.pkg-includes {
+		font-family: "Plus Jakarta Sans", var(--font-sans);
+		font-weight: 300;
+		font-size: 17px;
+		color: var(--color-ink);
+		line-height: 1.5;
+		margin: 0;
+	}
+	.pkg-includes strong {
+		font-weight: 700;
+	}
+
+	.pkg-header-right {
+		display: flex;
+		flex-direction: column;
+		gap: 20px;
+		flex: 1 1 480px;
+	}
+	.pkg-body-text {
+		font-family: "Plus Jakarta Sans", var(--font-sans);
+		font-weight: 300;
+		font-size: clamp(16px, 1.4vw, 19px);
+		line-height: 1.55;
+		color: var(--color-ink);
+		margin: 0;
+	}
+
+	.pkg-pill-btn {
+		display: inline-block;
+		font-family: "Plus Jakarta Sans", var(--font-sans);
+		font-size: 15px;
+		font-weight: 400;
+		color: var(--color-ink);
+		text-decoration: none;
+		border: 1px solid var(--color-ink);
+		border-radius: 999px;
+		padding: 12px 32px;
+		text-transform: uppercase;
+		letter-spacing: 0.02em;
+	}
+
+	.pkg-quote {
+		font-family: var(--font-editorial);
+		font-weight: 300;
+		font-size: clamp(28px, 4vw, 52px);
+		line-height: 1.1;
+		color: var(--color-ink);
+		margin: 0 0 64px;
+		padding: 0 var(--pad-section-x);
+		max-width: 900px;
+	}
+
+	.pkg-cream {
+		display: flex;
+		gap: 60px;
+		flex-wrap: wrap;
+		background: var(--color-bone);
+		padding: 64px var(--pad-section-x);
+	}
+	.pkg-cream-col {
+		display: flex;
+		flex-direction: column;
+		gap: 48px;
+		flex: 1 1 420px;
+	}
+	.pkg-detail-block {
+		display: flex;
+		flex-direction: column;
+		gap: 14px;
+	}
+	.pkg-subheading {
+		display: flex;
+		align-items: center;
+		gap: 12px;
+		font-family: "Plus Jakarta Sans", var(--font-sans);
+		font-size: 20px;
+		font-weight: 800;
+		letter-spacing: 0.01em;
+		color: var(--color-ink);
+		margin: 0;
+	}
+	.pkg-icon {
+		font-size: 16px;
+		color: var(--color-ink-muted);
+	}
+	.pkg-bullet-list {
+		margin: 0;
+		padding-left: 20px;
+		display: flex;
+		flex-direction: column;
+		gap: 10px;
+	}
+	.pkg-bullet-list li {
+		font-family: "Plus Jakarta Sans", var(--font-sans);
+		font-weight: 300;
+		font-size: clamp(16px, 1.4vw, 19px);
+		line-height: 1.5;
+		color: var(--color-ink);
+	}
+	.pkg-detail-block > .pkg-pill-btn {
+		align-self: flex-start;
+		margin-top: 8px;
+	}
+</style>

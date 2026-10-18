@@ -1,0 +1,338 @@
+---
+import Layout from "../layouts/Layout.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import ContactSection from "../components/ContactSection.astro";
+import FancyText from "../components/FancyText.astro";
+import GallerySection from "../components/GallerySection.astro";
+import SiteFooter from "../components/SiteFooter.astro";
+
+const offerings = [
+	{
+		title: "WORKSHOPS",
+		cta: "SEE WORKSHOPS",
+		href: "/workshops",
+		image: "/images/frank/frank-photographer.jpg",
+	},
+	{
+		title: "TRIPS",
+		cta: "SEE TRIPS",
+		href: "/trips",
+		image: "/images/frank/lion.jpg",
+	},
+	{
+		title: "STORE",
+		cta: "SHOP PRINTS",
+		href: "#",
+		image: "/images/frank/cheetah-golden-light.jpg",
+	},
+];
+---
+
+<Layout>
+	<SiteHeader />
+
+	<section class="hero">
+		<div class="hero-content">
+			<p class="hero-tagline">
+				Based in Tanzania. Photo safaris, one-to-one workshops and fine art
+				prints from East Africa's wildest places.
+			</p>
+			<h1 class="hero-title">Wildlife<br />photographer</h1>
+		</div>
+	</section>
+
+	<section class="intro">
+		<div class="intro-left">
+			<h2 class="editorial-lg">
+				Tanzania is my home. The wild is my studio.
+			</h2>
+			<p class="body-text">
+				I'm Frank John, a wildlife photographer based in Tanzania. Most of my
+				days start before sunrise, in the parks: following a cheetah across
+				open grass, waiting for a lioness to lift her head, watching for the
+				small birds most visitors drive straight past.
+			</p>
+			<p class="body-text">
+				Living here changes how you photograph. I don't have to rush a
+				sighting because a flight leaves tomorrow. I can come back to the same
+				animal, in the same place, until the light and the moment are right.
+			</p>
+			<p class="body-text">
+				No two mornings on the savanna are the same. The light shifts, the
+				animals move on, and a scene you saw yesterday is gone for good. That
+				is what keeps me going back.
+			</p>
+			<p class="body-text">
+				Whether you join me on safari, book a workshop, or take home a print,
+				I want you to see Tanzania the way I do: up close, unhurried and
+				honest.
+			</p>
+		</div>
+		<div class="intro-right">
+			<div class="intro-image" style="background-image: url(/images/frank/frank-cheetah-safari.jpg)"></div>
+			<h2 class="editorial-lg">
+				Every animal has a story. My job is to be there, quietly, when it
+				tells it.
+			</h2>
+		</div>
+	</section>
+
+	<section class="offerings">
+		{offerings.map((panel) => (
+			<div class="offering-panel" style={`background-image: url(${panel.image})`}>
+				<div class="offering-panel-content">
+					<span class="offering-title">{panel.title}</span>
+					<a class="pill-btn pill-btn--outline-white" href={panel.href}>{panel.cta}</a>
+				</div>
+			</div>
+		))}
+	</section>
+
+	<section class="nature">
+		<div class="nature-image" style="background-image: url(/images/frank/lioness.jpg)"></div>
+		<div class="nature-text">
+			<h2 class="editorial-lg">
+				Out on the plains, nothing else exists.
+			</h2>
+			<p class="body-text">
+				The engine goes quiet. The radio is off. For a few hours it is just
+				you, the grass, and an animal that has no idea it is being watched.
+				That feeling is the reason I picked up a camera, and it is what I most
+				want to share with the people I guide.
+			</p>
+			<p class="body-text">
+				Good wildlife photography starts long before you press the shutter.
+				It starts with knowing the animal: how a cheetah scans the horizon
+				before a hunt, when a lion is about to yawn, which branch a bird will
+				come back to. Read the behaviour and you can be ready for the moment
+				instead of chasing it.
+			</p>
+			<h3 class="editorial-md">
+				Patience over burst mode.
+			</h3>
+			<p class="body-text">
+				Holding the shutter down and hoping for luck rarely works. I would
+				rather watch, wait, and take one frame at exactly the right instant:
+				the turn of a head, a direct look into the lens, the last warm light
+				on a face.
+			</p>
+			<p class="body-text">
+				That instant will never happen the same way again. With the right
+				preparation and a bit of patience, it can be yours to keep.
+			</p>
+		</div>
+	</section>
+
+	<section class="quote-categories">
+		<div class="frank-quote">
+			<p class="body-text">
+				"I don't chase animals for a picture. I learn where they will be, get
+				there first, and wait. The best photographs in Tanzania go to the
+				people who are patient enough to let the moment come to them."
+			</p>
+		</div>
+		<div class="categories-image">
+			<div class="categories-labels">
+				<span class="category-label">BASED IN<br />TANZANIA</span>
+				<span class="category-divider"></span>
+				<span class="category-label">WILDLIFE:<br />CATS, BIRDS &amp; PLAINS GAME</span>
+			</div>
+		</div>
+	</section>
+
+	<ContactSection />
+	<FancyText />
+	<GallerySection />
+	<SiteFooter />
+</Layout>
+
+<style>
+	/* Hero */
+	.hero {
+		position: relative;
+		width: 100%;
+		min-height: 860px;
+		display: flex;
+		flex-direction: column;
+		justify-content: flex-end;
+		background-image: linear-gradient(
+				180deg,
+				rgba(0, 0, 0, 0.05) 40%,
+				rgba(0, 0, 0, 0.5) 100%
+			),
+			url("/images/frank/buffalo.jpg");
+		background-size: cover;
+		background-position: 50% 40%;
+	}
+	.hero-content {
+		display: flex;
+		width: 100%;
+		align-items: flex-end;
+		gap: 40px;
+		padding: 0 var(--pad-section-x) 92px;
+		flex-wrap: wrap;
+	}
+	.hero-tagline {
+		flex: 1 1 320px;
+		max-width: 440px;
+		margin: 0;
+		font-family: var(--font-sans);
+		font-size: 17px;
+		line-height: 1.5;
+		color: var(--color-white);
+		opacity: 0.92;
+	}
+	.hero-title {
+		flex: 1 1 320px;
+		font-family: var(--font-heading);
+		font-weight: 600;
+		font-size: clamp(36px, 5vw, var(--text-editorial-lg));
+		line-height: 1.1;
+		letter-spacing: -0.7px;
+		color: var(--color-white);
+		margin: 0;
+		text-align: right;
+	}
+
+	/* Intro */
+	.intro {
+		display: flex;
+		width: 100%;
+		padding: var(--pad-section-y) var(--pad-section-x);
+		gap: 69px;
+		flex-wrap: wrap;
+	}
+	.intro-left,
+	.intro-right {
+		flex: 1 1 400px;
+		display: flex;
+		flex-direction: column;
+		gap: 28px;
+	}
+	.intro-image {
+		width: 100%;
+		aspect-ratio: 812 / 541;
+		background-size: cover;
+		background-position: 50%;
+	}
+
+	/* Offerings */
+	.offerings {
+		display: flex;
+		width: 100%;
+		flex-wrap: wrap;
+	}
+	.offering-panel {
+		flex: 1 1 320px;
+		display: flex;
+		flex-direction: column;
+		justify-content: flex-end;
+		aspect-ratio: 900 / 1125;
+		padding: 46px;
+		background-size: cover;
+		background-position: 50%;
+		border-right: 1px solid var(--color-white);
+	}
+	.offering-panel:last-child {
+		border-right: none;
+	}
+	.offering-panel-content {
+		display: flex;
+		flex-direction: column;
+		gap: 16px;
+	}
+	.offering-title {
+		font-family: var(--font-heading);
+		font-weight: 600;
+		font-size: clamp(28px, 3vw, var(--text-panel-title));
+		line-height: 1.05;
+		letter-spacing: -0.7px;
+		color: var(--color-white);
+	}
+
+	/* Nature */
+	.nature {
+		display: flex;
+		width: 100%;
+		padding: var(--pad-section-y) var(--pad-section-x);
+		gap: 69px;
+		flex-wrap: wrap;
+	}
+	.nature-image {
+		flex: 1 1 400px;
+		aspect-ratio: 807 / 1009;
+		background-size: cover;
+		background-position: 50%;
+	}
+	.nature-text {
+		flex: 1 1 400px;
+		display: flex;
+		flex-direction: column;
+		gap: 28px;
+	}
+	.nature-text .editorial-md {
+		margin-top: 12px;
+	}
+
+	/* Quote + categories */
+	.quote-categories {
+		display: flex;
+		width: 100%;
+		padding: 0 var(--pad-section-x);
+		flex-wrap: wrap;
+	}
+	.frank-quote {
+		flex: 1 1 400px;
+		position: relative;
+		display: flex;
+		align-items: center;
+		padding: 92px 46px;
+		min-height: 640px;
+		background-color: var(--color-primary);
+	}
+	.categories-image {
+		flex: 1 1 400px;
+		min-height: 640px;
+		display: flex;
+		flex-direction: column;
+		justify-content: flex-end;
+		padding: 46px;
+		background-size: cover;
+		background-position: 50% 0%;
+		background-image: linear-gradient(
+				180deg,
+				rgba(0, 0, 0, 0.05) 50%,
+				rgba(0, 0, 0, 0.55) 100%
+			),
+			url("/images/frank/eland.jpg");
+	}
+	.categories-labels {
+		display: flex;
+		flex-direction: column;
+		gap: 20px;
+	}
+	.category-label {
+		font-family: var(--font-heading);
+		font-weight: 600;
+		font-size: var(--text-xl);
+		line-height: 1.1;
+		letter-spacing: -0.7px;
+		color: var(--color-white);
+	}
+	.category-divider {
+		width: 60px;
+		height: 1px;
+		background: var(--color-white);
+	}
+
+	@media (max-width: 720px) {
+		.hero-title {
+			text-align: left;
+		}
+		.hero-content {
+			flex-direction: column;
+			align-items: flex-start;
+			gap: 24px;
+		}
+	}
+</style>

@@ -1,0 +1,102 @@
+---
+interface Props {
+	title: string;
+	image: string;
+	focalPosition?: string;
+	showContact?: boolean;
+	fullScreen?: boolean;
+}
+const { title, image, focalPosition = "center", showContact = false, fullScreen = false } = Astro.props;
+---
+
+<section class:list={["page-hero", { "page-hero--full": fullScreen }]} style={`background-image: linear-gradient(180deg, rgba(0,0,0,0.1) 40%, rgba(0,0,0,0.55) 100%), url(${image}); background-position: ${focalPosition};`}>
+	<div class="page-hero-bottom">
+		<div class="page-hero-left">
+			<h1 class="page-hero-title">{title}</h1>
+			{showContact && (
+				<>
+					<a class="page-hero-email" href="#contact">Plan your safari with me</a>
+					<div class="page-hero-social">
+						<a href="#" aria-label="Instagram">
+							<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>
+						</a>
+						<a href="#" aria-label="Youtube">
+							<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor" stroke="none"/></svg>
+						</a>
+						<a href="#" aria-label="Portfolio">
+							<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>
+						</a>
+					</div>
+				</>
+			)}
+		</div>
+		<span class="editorial-lg page-hero-tagline">Wildlife<br />photographer</span>
+	</div>
+</section>
+
+<style>
+	.page-hero {
+		position: relative;
+		width: 100%;
+		min-height: 640px;
+		display: flex;
+		flex-direction: column;
+		justify-content: flex-end;
+		background-size: cover;
+	}
+	.page-hero--full {
+		min-height: 100vh;
+	}
+	.page-hero-bottom {
+		display: flex;
+		align-items: flex-end;
+		justify-content: space-between;
+		gap: 40px;
+		width: 100%;
+		padding: 0 var(--pad-section-x) 64px;
+		flex-wrap: wrap;
+	}
+	.page-hero-left {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 14px;
+	}
+	.page-hero-title {
+		font-family: var(--font-heading);
+		font-weight: 700;
+		font-size: clamp(48px, 7vw, 96px);
+		line-height: 1;
+		letter-spacing: -0.02em;
+		color: var(--color-white);
+		margin: 0;
+	}
+	.page-hero-email {
+		font-family: var(--font-sans);
+		font-size: 15px;
+		color: rgba(255, 255, 255, 0.85);
+		text-decoration: none;
+	}
+	.page-hero-social {
+		display: flex;
+		gap: 14px;
+	}
+	.page-hero-social a {
+		color: var(--color-white);
+		display: flex;
+	}
+	.page-hero-tagline {
+		color: var(--color-white);
+		text-align: right;
+	}
+
+	@media (max-width: 720px) {
+		.page-hero-bottom {
+			flex-direction: column;
+			align-items: flex-start;
+		}
+		.page-hero-tagline {
+			text-align: left;
+		}
+	}
+</style>
